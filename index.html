@@ -27,7 +27,7 @@ const $=id=>document.getElementById(id),cv=$('cv'),g=cv.getContext('2d'),INK='#0
 const COLS=8,ROWS=10,NAMES=['よわい','ふつう','つよい'];
 const BTN={rot:{x:12,y:716,w:120,h:50,label:'まわす'},swap:{x:268,y:716,w:120,h:50,label:'いれかえ'}};
 /* 盤面の位置と大きさ：ひとり用／対戦の自分／対戦の相手 */
-const GEO={solo:{x:16,y:78,cw:46,ch:52},me:{x:6,y:78,cw:36,ch:44},cpu:{x:302,y:96,cw:11.5,ch:16}};
+const GEO={solo:{x:16,y:78,cw:46,ch:52},me:{x:8,y:78,cw:35,ch:44},cpu:{x:307,y:96,cw:11,ch:16}};
 let W,H,D,S,OX,OY;
 function resize(){D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;S=Math.min(W/400,H/774);OX=(W-400*S)/2;OY=(H-774*S)/2}
 function fit(){if(cv.clientWidth!==W||cv.clientHeight!==H)resize()}
@@ -149,11 +149,11 @@ function render(){g.setTransform(1,0,0,1,0,0);const gr=g.createLinearGradient(0,
  const msgY=me.geo.y+ROWS*me.geo.ch*.68,msgX=me.geo.x+COLS*me.geo.cw/2;
  if(vs){text('あなた '+score+'点',14,24,22,'#fff','left');text('あいて：'+NAMES[cpuLv],388,24,18,'#ffd232','right');
   text('おりてくるまで '+Math.max(0,pushEvery()-me.shots),14,54,14,'#fff','left');
-  text('メカダック',348,80,14,'#dfe8f5');
-  if(cpu.incoming)text('くる '+cpu.incoming+'こ',348,314,15,'#fff');
+  text('メカダック',351,80,14,'#dfe8f5');
+  if(cpu.incoming)text('くる '+cpu.incoming+'こ',351,314,15,'#fff');
   /* メカダック本体：ふわふわ浮き、負けると驚いた顔で止まる */
-  const mi=MECHA[cpu.shock?1:0],mh=116,mw=mi.width*mh/mi.height,mb=cpu.shock?0:Math.sin(time*2.4)*5;g.drawImage(mi,348-mw/2,338+mb,mw,mh);
-  if(me.incoming){text('くるファー！',350,482,15,'#ff9aa8');text(me.incoming+'こ',348,512,28,'#ff9aa8')}}
+  const mi=MECHA[cpu.shock?1:0],mh=116,mw=mi.width*mh/mi.height,mb=cpu.shock?0:Math.sin(time*2.4)*5;g.drawImage(mi,351-mw/2,338+mb,mw,mh);
+  if(me.incoming){text('くるファー！',351,482,15,'#ff9aa8');text(me.incoming+'こ',351,512,28,'#ff9aa8')}}
  else{text(score+'点',14,24,24,'#fff','left');text('レベル '+level,386,24,20,'#ffd232','right');
   text('おりてくるまで '+Math.max(0,pushEvery()-me.shots),14,54,14,'#fff','left');text('最高 '+best,386,54,14,'#fff','right')}
  if(me.msg){text(me.msg.s,msgX,msgY,28,'#ffd232');text(me.msg.p,msgX,msgY+36,22)}}
